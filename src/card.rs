@@ -38,10 +38,11 @@ impl fmt::Display for Rank {
 impl fmt::Display for Suit {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Suit::Spades => write!(f, "♠"),
-            Suit::Hearts => write!(f, "♥"),
-            Suit::Diamonds => write!(f, "♦"),
-            Suit::Clubs => write!(f, "♣"),
+            //macroquad doesn't recognize the special chars from b4
+            Suit::Spades => write!(f, "S"),
+            Suit::Hearts => write!(f, "Q"),
+            Suit::Diamonds => write!(f, "D"),
+            Suit::Clubs => write!(f, "C"),
         }
     }
 }
@@ -84,6 +85,12 @@ impl Card {
         match self.rank {
             Rank::Ace => true,
             _ => false,
+        }
+    }
+    pub fn is_red(&self) -> bool {
+        match self.suit {
+            Suit::Clubs | Suit::Spades => false,
+            _ => true,
         }
     }
 }

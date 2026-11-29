@@ -60,8 +60,4 @@ impl Deck {
     pub fn cards_remaining(&self) -> usize {
         self.playable_cards.len()
     }
-
-    pub fn decks_remaining(&self) -> f32 {
-        self.playable_cards.len() as f32 / 52.0
-    }
 }
