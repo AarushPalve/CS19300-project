@@ -3,7 +3,7 @@ use rand::RngExt;
 pub struct Player {
     cards: Vec<Card>,
     total: i32, //total card value
-    money: i64, //decimals bad for money
+    money: i64, //decimals bad for money (in pennies)
     is_bot: bool,
 }
 
@@ -69,5 +69,8 @@ impl Player {
 
     pub fn show_upcard(&self) -> String {
         self.cards[0].to_string()
+    }
+    pub fn get_cards(&self) -> &[Card] {
+        &self.cards
     }
 }

@@ -3,7 +3,7 @@ use crate::player::Player;
 
 pub struct Table {
     players: Vec<Player>,
-    deck: Deck,
+    pub deck: Deck,
     //count tracks the count of the info the player has
     count: i32,
     //pending_count tracks the count of the info the player doesn't have/will get at the end of the round
@@ -78,5 +78,24 @@ impl Table {
     pub fn reveal_dealer(&mut self) {
         self.count += self.pending_count;
         self.pending_count = 0;
+    }
+    //moved from main.rs to help with readability
+    pub fn end_round(&mut self) -> String {
+        let p_total = self.players[1].get_total();
+        self.reveal_dealer();
+        if p_total > 21 {
+            return format!("Bust! ({})", p_total);
+        }
+        while self.players[0].get_total() < 17 {
+            self.deal_to_player(0);
+        }
+        let d_total = self.players[0].get_total();
+        if d_total > 21 || p_total > d_total {
+            "You win!".to_string()
+        } else if p_total < d_total {
+            "Dealer wins.".to_string()
+        } else {
+            "Push.".to_string()
+        }
     }
 }

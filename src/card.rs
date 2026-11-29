@@ -28,20 +28,21 @@ impl fmt::Display for Rank {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Rank::Number(num) => write!(f, "{}", num),
-            Rank::Jack => write!(f, "Jack"),
-            Rank::Queen => write!(f, "Queen"),
-            Rank::King => write!(f, "King"),
-            Rank::Ace => write!(f, "Ace"),
+            Rank::Jack => write!(f, "J"),
+            Rank::Queen => write!(f, "Q"),
+            Rank::King => write!(f, "K"),
+            Rank::Ace => write!(f, "A"),
         }
     }
 }
 impl fmt::Display for Suit {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Suit::Spades => write!(f, "♠"),
-            Suit::Hearts => write!(f, "♥"),
-            Suit::Diamonds => write!(f, "♦"),
-            Suit::Clubs => write!(f, "♣"),
+            //macroquad doesn't recognize the special chars from b4
+            Suit::Spades => write!(f, "S"),
+            Suit::Hearts => write!(f, "Q"),
+            Suit::Diamonds => write!(f, "D"),
+            Suit::Clubs => write!(f, "C"),
         }
     }
 }
@@ -60,7 +61,7 @@ impl Card {
     //to String method ... debating implimenting
     // this here, may remove
     pub fn to_string(&self) -> String {
-        format!("{} of {}", self.rank, self.suit)
+        format!("{}{}", self.rank, self.suit)
     }
     //will for card coutning
     pub fn get_count(&self) -> i32 {
@@ -84,6 +85,12 @@ impl Card {
         match self.rank {
             Rank::Ace => true,
             _ => false,
+        }
+    }
+    pub fn is_red(&self) -> bool {
+        match self.suit {
+            Suit::Clubs | Suit::Spades => false,
+            _ => true,
         }
     }
 }
