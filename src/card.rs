@@ -28,10 +28,10 @@ impl fmt::Display for Rank {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Rank::Number(num) => write!(f, "{}", num),
-            Rank::Jack => write!(f, "Jack"),
-            Rank::Queen => write!(f, "Queen"),
-            Rank::King => write!(f, "King"),
-            Rank::Ace => write!(f, "Ace"),
+            Rank::Jack => write!(f, "J"),
+            Rank::Queen => write!(f, "Q"),
+            Rank::King => write!(f, "K"),
+            Rank::Ace => write!(f, "A"),
         }
     }
 }
@@ -60,7 +60,7 @@ impl Card {
     //to String method ... debating implimenting
     // this here, may remove
     pub fn to_string(&self) -> String {
-        format!("{} of {}", self.rank, self.suit)
+        format!("{}{}", self.rank, self.suit)
     }
     //will for card coutning
     pub fn get_count(&self) -> i32 {

@@ -3,7 +3,7 @@ use crate::player::Player;
 
 pub struct Table {
     players: Vec<Player>,
-    deck: Deck,
+    pub deck: Deck,
     //count tracks the count of the info the player has
     count: i32,
     //pending_count tracks the count of the info the player doesn't have/will get at the end of the round

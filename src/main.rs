@@ -23,11 +23,12 @@ fn main() {
         table.start_round();
         while table.get_player(1).get_total() < 21 {
             println!(
-                "Dealer: {} | You: {} ({}) | Count: {}",
+                "Dealer: {} | You: {} ({}) | Count: {} | Cards Left: {}",
                 table.get_player(0).show_upcard(),
                 table.get_player(1).show_hand(),
                 table.get_player(1).get_total(),
-                table.get_count()
+                table.get_count(),
+                table.deck.cards_remaining(),
             );
             println!("(h)it or (s)tand?");
             let mut input = String::new();
