@@ -1,8 +1,12 @@
 use crate::card::{Card, Rank, Suit};
 use rand::RngExt;
+
 pub struct Deck {
+    //what's left to deal
     playable_cards: Vec<Card>,
+    //discard pile (not technically needed but it made the implimentation easier for me)
     played_cards: Vec<Card>,
+    //uhh read ig
     total_cards: usize,
 }
 
@@ -13,7 +17,7 @@ impl Deck {
         let played_cards = Vec::with_capacity(52);
         let suits = [Suit::Spades, Suit::Hearts, Suit::Diamonds, Suit::Clubs];
         let face_ranks = [Rank::Jack, Rank::Queen, Rank::King, Rank::Ace];
-        //act account for num decks now
+        //outer loop makes it multi deck and inner loop makes each deck
         for _ in 0..num_decks {
             for suit in suits {
                 for val in 2..=10 {
@@ -39,7 +43,7 @@ impl Deck {
     // we need to return Option<Card> bc the deck might be mt
     // we js need to remember to use a match when drawing a card
     pub fn deal(&mut self) -> Option<Card> {
-        if (self.playable_cards.is_empty()) {
+        if self.playable_cards.is_empty() {
             return None;
         }
         //kindof a long line but Rng::thread_rng() is like the random object
@@ -50,7 +54,7 @@ impl Deck {
         //add to discard, we will need for card counting mechs later?
         self.played_cards.push(card);
         //just telling the compiler we will have a card val to return her
-        return Some(card);
+        Some(card)
     }
     //this is useful for shoe logic now
     // w/ 75% pen
