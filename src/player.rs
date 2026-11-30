@@ -3,8 +3,9 @@ use rand::RngExt;
 pub struct Player {
     cards: Vec<Card>,
     total: i32, //total card value
-    money: i64, //decimals bad for money (in pennies)
+    money: i64, //decimals bad for money (in dollars)
     is_bot: bool,
+    bet: i64,
 }
 
 impl Player {
@@ -14,7 +15,32 @@ impl Player {
             total: 0,
             money: starting_money,
             is_bot: is_a_bot,
+            bet: 0,
         }
+    }
+    pub fn get_bet(&self) -> i64 {
+        self.bet
+    }
+    pub fn place_bet(&mut self, amount: i64) -> bool {
+        if amount <= 0 || amount > self.money {
+            return false;
+        }
+        self.money -= amount;
+        self.bet = amount;
+        true
+    }
+    pub fn win_bet(&mut self) {
+        self.money += self.bet * 2;
+        self.bet = 0;
+    }
+    pub fn win_blackjack(&mut self) {
+        self.money += self.bet + self.bet * 3 / 2;
+        self.bet = 0;
+    }
+    //a push is a tie in blackjack
+    pub fn push_bet(&mut self) {
+        self.money += self.bet;
+        self.bet = 0;
     }
     pub fn recieve(&mut self, card: Card) {
         self.cards.push(card);
@@ -58,7 +84,11 @@ impl Player {
     pub fn get_total(&self) -> i32 {
         self.total
     }
-
+    //need this bc blackjack pays 3:2
+    // p.s never play 6:5 blackjack
+    pub fn is_blackjack(&self) -> bool {
+        self.cards.len() == 2 && self.total == 21
+    }
     pub fn show_hand(&self) -> String {
         self.cards
             .iter()

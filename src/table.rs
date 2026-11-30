@@ -24,6 +24,9 @@ impl Table {
             num_decks,
         }
     }
+    pub fn place_bet(&mut self, amount: i64) -> bool {
+        self.players[1].place_bet(amount)
+    }
     //no remove players bc lazyness
     pub fn add_player(&mut self, player: Player) {
         self.players.push(player);
@@ -82,19 +85,33 @@ impl Table {
     //moved from main.rs to help with readability
     pub fn end_round(&mut self) -> String {
         let p_total = self.players[1].get_total();
+        let p_bj = self.players[1].is_blackjack();
+        let bet = self.players[1].get_bet();
         self.reveal_dealer();
+
         if p_total > 21 {
-            return format!("Bust! ({})", p_total);
+            return format!("Bust -${}", bet);
         }
-        while self.players[0].get_total() < 17 {
-            self.deal_to_player(0);
+        if !p_bj {
+            while self.players[0].get_total() < 17 {
+                self.deal_to_player(0);
+            }
         }
         let d_total = self.players[0].get_total();
-        if d_total > 21 || p_total > d_total {
-            "You win!".to_string()
+        let d_bj = self.players[0].is_blackjack();
+
+        if p_bj && !d_bj {
+            self.players[1].win_blackjack();
+            return format!("Blackjack! You win ${}", bet * 3 / 2);
+        } else if d_bj && !p_bj {
+            return format!("Dealer blackjack. You lose ${}", bet);
+        } else if d_total > 21 || p_total > d_total {
+            self.players[1].win_bet();
+            return format!("You win ${}!", bet);
         } else if p_total < d_total {
-            "Dealer wins.".to_string()
+            return format!("Dealer wins. You lose ${}", bet);
         } else {
+            self.players[1].push_bet();
             "Push.".to_string()
         }
     }

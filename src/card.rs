@@ -4,6 +4,10 @@ use crate::card::Rank::Number;
 //tels Rust that we can treat them
 // like primatives (kinda not rlly)
 // an enum is a custom data type
+/*
+ *  card contains its suit and rank (numbered cards store a number)
+ *  the blackjack number value and count also
+ */
 #[derive(Copy, Clone, Debug)]
 pub enum Rank {
     Number(u8),
@@ -40,7 +44,7 @@ impl fmt::Display for Suit {
         match self {
             //macroquad doesn't recognize the special chars from b4
             Suit::Spades => write!(f, "S"),
-            Suit::Hearts => write!(f, "Q"),
+            Suit::Hearts => write!(f, "H"),
             Suit::Diamonds => write!(f, "D"),
             Suit::Clubs => write!(f, "C"),
         }

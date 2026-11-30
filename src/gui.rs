@@ -15,6 +15,7 @@ pub struct Game {
     screen: Screen,
     message: String,
     show_count: bool,
+    pending_bet: i64,
 }
 
 impl Game {
@@ -24,19 +25,26 @@ impl Game {
             screen: Screen::Menu,
             message: String::new(),
             show_count: true,
+            pending_bet: 0,
         }
     }
 
     fn start_game(&mut self, num_decks: usize) {
         self.table = Table::new(num_decks);
-        //start w/ 10k
-        self.table.add_player(Player::new(1000000, false));
-        self.start_round();
+        //10k to start
+        self.table.add_player(Player::new(10000, false));
+        self.pending_bet = 10;
+        self.message = "Place your bet".to_string();
+        self.screen = Screen::RoundOver;
     }
 
     fn start_round(&mut self) {
+        //bet first n stop if its invalid
+        if !self.table.place_bet(self.pending_bet) {
+            return;
+        }
         //even tho this is the only time we call start round it makes more
-        // sense to have it in player bc
+        // sense to have it in player bc ownership
         self.table.start_round();
         if self.table.get_player(1).get_total() >= 21 {
             self.end_round();
@@ -71,21 +79,30 @@ impl Game {
 
     fn draw_table(&mut self) {
         let over = self.screen == Screen::RoundOver;
+        let money = self.table.get_player(1).get_money();
         if button("Quit", 680.0, 20.0, 100.0, 40.0) {
             //'reset' the game by having the user make a new one
             self.screen = Screen::Menu;
             return;
         }
-        // dealer logic
+        // dealer display
         let d_label = if over {
             format!("Dealer ({})", self.table.get_player(0).get_total())
         } else {
             "Dealer".to_string()
         };
+        //bet display
+        let shown_bet = if over {
+            self.pending_bet
+        } else {
+            self.table.get_player(1).get_bet()
+        };
+        draw_text(&format!("Bankroll: ${}", money), 500.0, 100.0, 26.0, WHITE);
+        draw_text(&format!("Bet: ${}", shown_bet), 500.0, 130.0, 26.0, YELLOW);
         draw_text(&d_label, 50.0, 60.0, 30.0, WHITE);
         draw_hand(self.table.get_player(0).get_cards(), 50.0, 70.0, !over);
 
-        // player logic
+        // player display
         let p_label = format!("You ({})", self.table.get_player(1).get_total());
         draw_text(&p_label, 50.0, 250.0, 30.0, WHITE);
         draw_hand(self.table.get_player(1).get_cards(), 50.0, 260.0, false);
@@ -116,8 +133,29 @@ impl Game {
         // let the user hit stand or switch rounds
         if over {
             draw_text(&self.message, 50.0, 450.0, 40.0, WHITE);
-            if button("Next round", 50.0, 490.0, 200.0, 50.0) {
-                self.start_round();
+            if money < 10 {
+                //avoid soft lock
+                if button("New game", 50.0, 490.0, 200.0, 50.0) {
+                    self.screen = Screen::Menu;
+                }
+            } else {
+                self.pending_bet = self.pending_bet.min(money);
+                //like a for each loop
+                for (i, chip) in [10i64, 20, 50].iter().enumerate() {
+                    let x = 270.0 + i as f32 * 110.0;
+                    if button(&format!("+{}", chip), x, 490.0, 100.0, 50.0) {
+                        self.pending_bet = (self.pending_bet + chip).min(money);
+                    }
+                    if button(&format!("-{}", chip), x, 545.0, 100.0, 45.0) {
+                        self.pending_bet = (self.pending_bet - chip).max(0);
+                    }
+                }
+                if button("Clear", 600.0, 490.0, 100.0, 50.0) {
+                    self.pending_bet = 0;
+                }
+                if self.pending_bet >= 10 && button("Deal", 50.0, 490.0, 200.0, 50.0) {
+                    self.start_round();
+                }
             }
         } else {
             if button("Hit", 50.0, 490.0, 120.0, 50.0) {
@@ -144,7 +182,7 @@ fn button(label: &str, x: f32, y: f32, w: f32, h: f32) -> bool {
     hover && is_mouse_button_pressed(MouseButton::Left)
 }
 
-// None = face-down card
+// a face down card is none
 fn draw_card(card: Option<&Card>, x: f32, y: f32) {
     let fill = if card.is_some() { WHITE } else { DARKBLUE };
     draw_rectangle(x, y, 70.0, 100.0, fill);
