@@ -4,8 +4,6 @@ Contains my personal projects required for Purdue CS 19300 | a command line prog
 ### Project Goal
 Create a Blackjack simulater/training program that helps people learn how to count cards and practice their skills via the Hi-Lo system
 ## Tech Stack
-* Github pages for hosting (or host on neociites)
-	* WebAssembly (wasm-pack or trunk) to compile code into javascript
 * Rust
 * Macroquad for GUI
 * Git for version control
