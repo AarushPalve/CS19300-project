@@ -23,3 +23,14 @@ Create a Blackjack simulater/training program that helps people learn how to cou
 * Common blackjack side bets including Insurance, Perfect Pairs, and 21+3.
 * Display statistical player edge based on the current count.
 * Competitive ranking system to compare tracking efficiency and scores with other players worldwide.
+###Setup
+1. Install Rust:
+ - windows: https://rustup.rs/
+ - mac/linux: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+2. Intall and clone the repo:
+- git clone https://github.com/AarushPalve/CS19300-project.git
+- cd CS19300-project
+3. Install dependencies:
+- cargo add macroquad
+- cargo add rand
+3. cargo run in the terminal
