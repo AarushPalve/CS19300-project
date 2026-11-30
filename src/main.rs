@@ -5,7 +5,8 @@ mod player;
 mod table;
 
 use macroquad::prelude::*;
-
+//just contains the game loop and title
+// also checks for clicks for the buttons in the gui
 #[macroquad::main("Blackjack Trainer")]
 async fn main() {
     let mut game = gui::Game::new();

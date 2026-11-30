@@ -7,20 +7,18 @@ Create a Blackjack simulater/training program that helps people learn how to cou
 * Github pages for hosting (or host on neociites)
 	* WebAssembly (wasm-pack or trunk) to compile code into javascript
 * Rust
-* Crossterm or Ratatui (for nicer command line interactions)
-	- HTML and CSS if I have time to make a UI
-* JSON for data storage
+* Macroquad for GUI
 * Git for version control
 
 ## MVP Scope
 * Full gameplay simulation utilizing a standard 52-card deck.
 * Ability to configure and play with a varying number of decks.
-* Live updates of the card count using the Hi-Lo counting system.
-* Some tracker displaying how much of the deck is left (toggelable)
+* Live updates of the card count using the Hi-Lo counting system (toggelable).
+* Some tracker displaying how much of the deck is left 
 
 ## Future Plans
 * Exercises to help players memorize the count and learn optimal play lines.
-* Tools to simulate betting strategies and track long-term bankroll management.
+* Tools to simulate betting strategies track long-term bankroll management.
 * Detailed statistics and progress tracking metrics for user improvement over time.
 * Common blackjack side bets including Insurance, Perfect Pairs, and 21+3.
 * Display statistical player edge based on the current count.

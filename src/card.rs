@@ -1,9 +1,13 @@
 use std::fmt;
 
-use crate::card::Rank::Number;
 //tels Rust that we can treat them
 // like primatives (kinda not rlly)
 // an enum is a custom data type
+/*
+ *  card contains its suit and rank (numbered cards store a number)
+ *  the blackjack number value, color, and count are functions in the
+ *  card impl
+ */
 #[derive(Copy, Clone, Debug)]
 pub enum Rank {
     Number(u8),
@@ -39,8 +43,9 @@ impl fmt::Display for Suit {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             //macroquad doesn't recognize the special chars from b4
+            // use short names bc they need to fit on the card
             Suit::Spades => write!(f, "S"),
-            Suit::Hearts => write!(f, "Q"),
+            Suit::Hearts => write!(f, "H"),
             Suit::Diamonds => write!(f, "D"),
             Suit::Clubs => write!(f, "C"),
         }
@@ -60,10 +65,13 @@ impl Card {
     }
     //to String method ... debating implimenting
     // this here, may remove
+    // needs to be short to fit on the card on screen
     pub fn to_string(&self) -> String {
         format!("{}{}", self.rank, self.suit)
     }
-    //will for card coutning
+    //will need for card coutning
+    // the match (like a switch) shows the hi-lo values
+    // of each card type
     pub fn get_count(&self) -> i32 {
         match self.rank {
             Rank::Number(2..=6) => 1,
@@ -73,6 +81,9 @@ impl Card {
             _ => 0,
         }
     }
+    //blackjack value of a card, aces are assumed to be 11
+    // and the system wil make them into 1 if the player is gna
+    // bust
     pub fn value(&self) -> u8 {
         match self.rank {
             Rank::Number(n) => n,
@@ -87,6 +98,7 @@ impl Card {
             _ => false,
         }
     }
+    //to draw the color of the card
     pub fn is_red(&self) -> bool {
         match self.suit {
             Suit::Clubs | Suit::Spades => false,
